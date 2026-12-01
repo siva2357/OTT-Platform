@@ -1,111 +1,144 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-obsidian: #06070B;
+  --color-obsidian-soft: #0C0E16;
+  --color-surface: #131622;
+  --color-surface-elevated: #1A1E2E;
+  --color-cinova-red: #FF2A4B;
+  --color-cinova-magenta: #E11D74;
+  --color-cinova-violet: #7C2AE8;
+  --color-cinova-blue: #2596FF;
+  --color-cinova-amber: #FF9F1C;
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+@layer base {
+  html {
+    background-color: #06070B;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Signature CINOVA brand gradients derived from CINOVA logo */
+.cinova-gradient-bg {
+  background: linear-gradient(115deg, #FF2A4B 0%, #E11D74 36%, #7C2AE8 70%, #2596FF 100%);
 }
 
-body {
-  margin: 0;
+.cinova-gradient-text {
+  background: linear-gradient(105deg, #FF4D6D 0%, #E11D74 35%, #9D5CFF 72%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.cinova-glow {
+  box-shadow: 0 0 35px -6px rgba(225, 29, 116, 0.45), 0 0 22px -6px rgba(37, 150, 255, 0.35);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.cinova-border-gradient {
+  position: relative;
+}
+.cinova-border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(125deg, rgba(255, 42, 75, 0.7), rgba(124, 42, 232, 0.55), rgba(37, 150, 255, 0.7));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+/* Netflix-style giant hollow Top 10 ranking numbers */
+.top10-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.8;
+  color: #06070B;
+  -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.48);
+  text-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+  user-select: none;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.group:hover .top10-number {
+  -webkit-text-stroke: 2.5px #FF4D6D;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Hide scrollbars cleanly for Netflix/Hotstar horizontal shelves */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom sleek dark scrollbar for vertical page */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #06070B;
+}
+::-webkit-scrollbar-thumb {
+  background: #23283B;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38405D;
+}
+
+/* Hero vignettes matching Hotstar + Netflix depth */
+.hero-vignette-left {
+  background: linear-gradient(90deg, #06070B 0%, rgba(6, 7, 11, 0.88) 28%, rgba(6, 7, 11, 0.42) 56%, rgba(6, 7, 11, 0) 100%);
+}
+
+.hero-vignette-bottom {
+  background: linear-gradient(0deg, #06070B 0%, rgba(6, 7, 11, 0.85) 24%, rgba(6, 7, 11, 0.25) 55%, rgba(6, 7, 11, 0) 100%);
+}
+
+/* Glass surface */
+.glass-panel {
+  background: rgba(14, 17, 27, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Range input styling for custom OTT video player */
+input[type="range"].ott-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].ott-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+}
+input[type="range"].ott-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  margin-top: -5px;
+  box-shadow: 0 0 12px rgba(255, 42, 75, 0.8);
+  transition: transform 150ms ease;
+}
+input[type="range"].ott-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.25);
 }
