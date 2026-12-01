@@ -573,6 +573,74 @@ export function AppProvider({ children }) {
     showToast('Welcome back to CINOVA', 'success');
   };
 
+  const completeSignup = ({ name, email, planId, billingCycle, paymentMethod }) => {
+    const cycle = billingCycle || 'annual';
+    const priceMap = {
+      mobile: cycle === 'annual' ? 1199 : 149,
+      super: cycle === 'annual' ? 2499 : 299,
+      premium: cycle === 'annual' ? 3999 : 499,
+    };
+    const invoiceId = `INV-${new Date().getFullYear()}-${String(Date.now()).slice(-4)}`;
+    const todayStr = new Date().toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+    const nextDate = new Date();
+    if (cycle === 'annual') nextDate.setFullYear(nextDate.getFullYear() + 1);
+    else nextDate.setMonth(nextDate.getMonth() + 1);
+    const nextBillingDate = nextDate.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+
+    const savedPm = {
+      id: `pm-${Date.now()}`,
+      verified: true,
+      isDefault: true,
+      ...paymentMethod,
+    };
+
+    const invoice = {
+      id: invoiceId,
+      date: todayStr,
+      plan: `CINOVA ${planId.charAt(0).toUpperCase() + planId.slice(1)} (${
+        cycle === 'annual' ? 'Annual' : 'Monthly'
+      })`,
+      method: savedPm.label,
+      amount: priceMap[planId] || 299,
+      status: 'Paid',
+    };
+
+    const displayName =
+      name?.trim() ||
+      (email ? email.split('@')[0].replace(/[._-]+/g, ' ') : 'CINOVA Member');
+
+    setState((prev) => ({
+      ...prev,
+      isAuthenticated: true,
+      autoRenew: true,
+      user: {
+        ...prev.user,
+        name: displayName,
+        email: email.trim(),
+        planId,
+        billingCycle: cycle,
+        memberSince: todayStr,
+        nextBillingDate,
+      },
+      paymentMethods: [
+        savedPm,
+        ...prev.paymentMethods.map((m) => ({ ...m, isDefault: false })),
+      ],
+      billingHistory: [invoice, ...(prev.billingHistory || [])],
+    }));
+
+    showToast('Welcome to CINOVA! Membership activated.', 'success');
+    return { invoiceId, nextBillingDate, amount: invoice.amount };
+  };
+
   const logout = () => {
     setState((prev) => ({ ...prev, isAuthenticated: false }));
     showToast('Signed out of CINOVA');
@@ -613,6 +681,7 @@ export function AppProvider({ children }) {
     revokeAllOtherDevices,
     updatePreferences,
     login,
+    completeSignup,
     logout,
   };
 

@@ -5,6 +5,7 @@ import {
   Crown,
   Film,
   Home,
+  LogOut,
   Search,
   Settings,
   Sparkles,
@@ -28,7 +29,7 @@ const NAV_ITEMS = [
 
 export function SidebarRail() {
   const [expanded, setExpanded] = useState(false);
-  const { activeProfile, isKidsMode, toggleKidsModeQuick, user } = useApp();
+  const { activeProfile, isKidsMode, toggleKidsModeQuick, user, logout } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -159,28 +160,44 @@ export function SidebarRail() {
           </button>
         </nav>
 
-        {/* Bottom Active Profile Switcher */}
-        <div className="px-3">
-          <button
-            type="button"
-            onClick={() => navigate('/profiles')}
-            className="w-full flex items-center gap-3 rounded-xl p-2 hover:bg-white/[0.07] transition-colors cursor-pointer"
-            title="Switch Profile"
-          >
-            <div
-              className={`h-9 w-9 shrink-0 rounded-lg bg-gradient-to-br ${activeProfile.avatarBg} flex items-center justify-center font-display text-xs font-bold text-white shadow-lg ring-1 ring-white/25`}
+        {/* Bottom Active Profile Switcher + Quick Logout */}
+        <div className="px-3 space-y-1">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => navigate('/profiles')}
+              className="flex-1 min-w-0 flex items-center gap-3 rounded-xl p-2 hover:bg-white/[0.07] transition-colors cursor-pointer"
+              title="Switch Profile"
             >
-              {activeProfile.avatarInitials}
-            </div>
-            {expanded && (
-              <div className="flex flex-col text-left overflow-hidden">
-                <span className="text-xs font-semibold text-white truncate">
-                  {activeProfile.name}
-                </span>
-                <span className="text-[10px] text-slate-400">Switch Profile</span>
+              <div
+                className={`h-9 w-9 shrink-0 rounded-lg bg-gradient-to-br ${activeProfile.avatarBg} flex items-center justify-center font-display text-xs font-bold text-white shadow-lg ring-1 ring-white/25`}
+              >
+                {activeProfile.avatarInitials}
               </div>
+              {expanded && (
+                <div className="flex flex-col text-left overflow-hidden">
+                  <span className="text-xs font-semibold text-white truncate">
+                    {activeProfile.name}
+                  </span>
+                  <span className="text-[10px] text-slate-400">Switch Profile</span>
+                </div>
+              )}
+            </button>
+
+            {expanded && (
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  navigate('/login');
+                }}
+                className="h-9 w-9 shrink-0 rounded-xl bg-rose-500/12 hover:bg-rose-500/25 border border-rose-500/30 flex items-center justify-center text-rose-300 hover:text-white transition-colors cursor-pointer"
+                title="Logout"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
             )}
-          </button>
+          </div>
         </div>
       </aside>
 

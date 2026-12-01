@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Check, Lock, Plus, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, Check, Lock, LogOut, Plus, Sparkles, X } from 'lucide-react';
 import { CinovaLogo } from '../components/CinovaLogo';
 import { useApp } from '../context/AppContext';
 
 export function ProfilesPage() {
-  const { profiles, activeProfile, selectProfile, addProfile } = useApp();
+  const { profiles, activeProfile, selectProfile, addProfile, logout } = useApp();
   const navigate = useNavigate();
 
   const [showAdd, setShowAdd] = useState(false);
@@ -36,23 +36,38 @@ export function ProfilesPage() {
       <div className="pointer-events-none absolute -bottom-40 right-1/4 h-96 w-96 rounded-full bg-[#2596FF]/15 blur-[130px]" />
 
       {/* Top Bar */}
-      <header className="relative z-10 flex items-center justify-between">
+      <header className="relative z-10 flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => navigate('/')}
           className="cursor-pointer"
         >
-          <CinovaLogo showTagline />
+          <CinovaLogo />
         </button>
 
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="inline-flex items-center gap-2 rounded-xl bg-white/[0.06] hover:bg-white/12 border border-white/10 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-200 transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Streaming
-        </button>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="inline-flex items-center gap-2 rounded-xl bg-white/[0.06] hover:bg-white/12 border border-white/10 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-slate-200 transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span className="hidden sm:inline">Back to Streaming</span>
+            <span className="sm:hidden">Home</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              logout();
+              navigate('/login');
+            }}
+            className="inline-flex items-center gap-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-rose-200 hover:text-white transition-colors cursor-pointer"
+          >
+            <LogOut className="h-4 w-4" />
+            <span>Logout</span>
+          </button>
+        </div>
       </header>
 
       {/* Main Profile Picker */}

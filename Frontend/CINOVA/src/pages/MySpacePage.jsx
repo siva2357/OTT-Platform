@@ -114,7 +114,7 @@ export function MySpacePage() {
                 type="button"
                 onClick={() => {
                   logout();
-                  navigate('/auth');
+                  navigate('/login');
                 }}
                 className="rounded-xl bg-white/8 hover:bg-white/15 border border-white/15 px-4 py-3 text-sm font-semibold text-slate-200 inline-flex items-center gap-2 cursor-pointer"
               >
@@ -124,7 +124,7 @@ export function MySpacePage() {
             ) : (
               <button
                 type="button"
-                onClick={() => navigate('/auth')}
+                onClick={() => navigate('/login')}
                 className="rounded-xl bg-white text-black px-5 py-3 text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
               >
                 <LogIn className="h-4 w-4" />

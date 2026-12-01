@@ -109,8 +109,11 @@ export function HomePage() {
           <button type="button" onClick={() => navigate('/settings')} className="hover:text-white cursor-pointer">
             Account &amp; Security Settings
           </button>
-          <button type="button" onClick={() => navigate('/auth')} className="hover:text-white cursor-pointer">
-            Sign In / Switch Account
+          <button type="button" onClick={() => navigate('/login')} className="hover:text-white cursor-pointer">
+            Sign In
+          </button>
+          <button type="button" onClick={() => navigate('/signup')} className="hover:text-white cursor-pointer">
+            Sign Up
           </button>
         </div>
       </footer>

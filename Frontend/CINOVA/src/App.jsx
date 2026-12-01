@@ -10,10 +10,11 @@ import { SearchPage } from './pages/SearchPage';
 import { ProfilesPage } from './pages/ProfilesPage';
 import { PlansPage } from './pages/PlansPage';
 import { MySpacePage } from './pages/MySpacePage';
-import { AuthPage } from './pages/AuthPage';
+import { LoginPage } from './pages/LoginPage';
+import { SignupPage } from './pages/SignupPage';
 import { SettingsPage } from './pages/SettingsPage';
 
-const STANDALONE_ROUTES = ['/auth', '/profiles'];
+const STANDALONE_ROUTES = ['/login', '/signup', '/auth', '/profiles'];
 
 function AppShell() {
   const location = useLocation();
@@ -32,7 +33,9 @@ function AppShell() {
           <Route path="/plans" element={<PlansPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/profiles" element={<ProfilesPage />} />
-          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/auth" element={<Navigate to="/login" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
